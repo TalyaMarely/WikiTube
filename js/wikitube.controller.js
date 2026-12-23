@@ -1,6 +1,7 @@
 'use strict'
 
 function onInit() {
+    renderSearchHistory()
     searchTopic('Little Mermaid')
 }
 
@@ -31,6 +32,9 @@ function searchTopic(searchTerm) {
         .then(results => {
             renderVideos(results[0])
             renderWikiResults(results[1])
+
+            saveSearchTerm(searchTerm)
+            renderSearchHistory()
         })
         .catch(error => console.log(error))
         .finally(() => {
@@ -105,4 +109,32 @@ function onToggleTheme() {
     } else {
         elBtn.innerText = '🌙 Dark Mode'
     }
+}
+
+function renderSearchHistory() {
+    const history = getSearchHistory()
+    const elHistoryContainer = document.querySelector('.history-container')
+
+    elHistoryContainer.innerHTML = ''
+
+    history.forEach(searchTerm => {
+        const elBtn = document.createElement('button')
+
+        elBtn.innerText = searchTerm
+        elBtn.onclick = () => onHistorySearch(searchTerm)
+
+        elHistoryContainer.appendChild(elBtn)
+    })
+}
+
+function onHistorySearch(searchTerm) {
+    const elInput = document.querySelector('.search-form input')
+
+    elInput.value = searchTerm
+    searchTopic(searchTerm)
+}
+
+function onClearHistory() {
+    clearSearchHistory()
+    renderSearchHistory()
 }

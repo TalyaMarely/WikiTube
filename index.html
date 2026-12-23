@@ -19,6 +19,7 @@
         <button class="theme-btn" onclick="onToggleTheme()">
             🌙 Dark Mode
         </button>
+        
     </header>
 
     <main class="main-content">
@@ -32,10 +33,19 @@
 
     </main>
 
-    <footer class="main-footer"></footer>
+    <footer class="main-footer">
+    <h3>Search History</h3>
+
+    <div class="history-container"></div>
+
+    <button onclick="onClearHistory()">
+        Clear History
+    </button>
+</footer>
 
     <script src="js/config.js"></script>
     <script src="js/services/storage.service.js"></script>
+    <script src="js/services/history.service.js"></script>
     <script src="js/services/youtube.service.js"></script>
     <script src="js/services/wiki.service.js"></script>
     <script src="js/services/modal.service.js"></script>

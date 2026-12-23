@@ -318,3 +318,52 @@ body.dark-mode {
         font-size: 12px;
     }
 }
+
+
+
+/* Search History */
+
+.main-footer {
+    padding: 20px;
+    border-top: 1px solid #ccc;
+}
+
+.history-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.main-footer button {
+    padding: 6px 12px;
+    font-size: 13px;
+    background-color: #f1f1f1;
+    color: #333;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.main-footer button:hover {
+    background-color: #e2d5f5;
+}
+
+.main-footer button:active {
+    transform: scale(0.95);
+}
+
+.dark-mode .main-footer {
+    border-color: #555;
+}
+
+.dark-mode .main-footer button {
+    background-color: #303030;
+    color: #f5f5f5;
+    border-color: #555;
+}
+
+.dark-mode .main-footer button:hover {
+    background-color: #443653;
+}
