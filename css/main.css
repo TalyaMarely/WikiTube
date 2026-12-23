@@ -51,7 +51,34 @@ body {
     border: none;
 }
 
+.wiki-container {
+    margin-top: 20px;
+}
 
+.wiki-card {
+    background-color: #f1f1f1;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+}
+
+.wiki-card h3 {
+    margin-top: 0;
+}
+
+.wiki-card p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.wiki-card a {
+    color: #8055b5;
+    text-decoration: none;
+}
+
+.wiki-card a:hover {
+    text-decoration: underline;
+}
 
 @media (max-width: 900px) {
     .main-content {
