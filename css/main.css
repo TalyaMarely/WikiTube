@@ -367,3 +367,76 @@ body.dark-mode {
 .dark-mode .main-footer button:hover {
     background-color: #443653;
 }
+
+/* Modal */
+
+.app-modal {
+    width: 320px;
+    max-width: 90%;
+    padding: 20px;
+    border: none;
+    border-radius: 12px;
+    background-color: #fff;
+    color: #333;
+    box-shadow: 0 8px 25px #00000030;
+}
+
+.app-modal::backdrop {
+    background-color: #00000080;
+}
+
+.modal-title {
+    margin-top: 0;
+}
+
+.modal-content {
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.modal-actions button {
+    padding: 6px 12px;
+    font-size: 13px;
+    background-color: #f1f1f1;
+    color: #333;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.modal-actions button:hover {
+    background-color: #e2d5f5;
+}
+
+.modal-actions button:active {
+    transform: scale(0.95);
+}
+
+.theme-color {
+    width: 100%;
+    height: 40px;
+    cursor: pointer;
+}
+
+.dark-mode .app-modal {
+    background-color: #242424;
+    color: #f5f5f5;
+}
+
+.dark-mode .modal-actions button {
+    background-color: #303030;
+    color: #f5f5f5;
+    border-color: #555;
+}
+
+.dark-mode .modal-actions button:hover {
+    background-color: #443653;
+}

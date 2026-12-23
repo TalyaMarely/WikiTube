@@ -99,18 +99,6 @@ function renderWikiResults(results) {
     elWikiContainer.innerHTML = strHTMLs.join('')
 }
 
-function onToggleTheme() {
-    document.body.classList.toggle('dark-mode')
-
-    const elBtn = document.querySelector('.theme-btn')
-
-    if (document.body.classList.contains('dark-mode')) {
-        elBtn.innerText = '☀️ Light Mode'
-    } else {
-        elBtn.innerText = '🌙 Dark Mode'
-    }
-}
-
 function renderSearchHistory() {
     const history = getSearchHistory()
     const elHistoryContainer = document.querySelector('.history-container')
@@ -135,6 +123,49 @@ function onHistorySearch(searchTerm) {
 }
 
 function onClearHistory() {
-    clearSearchHistory()
-    renderSearchHistory()
+    openModal(
+        'Clear History',
+        '<p>Are you sure you want to clear your search history?</p>'
+    )
+        .then(isConfirmed => {
+            if (!isConfirmed) return
+
+            clearSearchHistory()
+            renderSearchHistory()
+        })
+}
+
+function onModalConfirm() {
+    closeModal(true)
+}
+
+function onModalCancel() {
+    closeModal(false)
+}
+
+function onChangeTheme() {
+    openModal(
+        'Change Theme',
+        '<input type="color" class="theme-color" value="#ffffff">'
+    )
+        .then(isConfirmed => {
+            if (!isConfirmed) return
+
+            const elColor = document.querySelector('.theme-color')
+
+            document.body.style.backgroundColor = elColor.value
+        })
+}
+
+function onToggleTheme() {
+    document.body.style.backgroundColor = ''
+    document.body.classList.toggle('dark-mode')
+
+    const elBtn = document.querySelector('.dark-mode-btn')
+
+    if (document.body.classList.contains('dark-mode')) {
+        elBtn.innerText = '☀️ Light Mode'
+    } else {
+        elBtn.innerText = '🌙 Dark Mode'
+    }
 }

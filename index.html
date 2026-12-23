@@ -16,10 +16,12 @@
             <input type="search" name="search" placeholder="Search a topic">
             <button type="submit">Search</button>
         </form>
-        <button class="theme-btn" onclick="onToggleTheme()">
+        <button class="theme-btn dark-mode-btn" onclick="onToggleTheme()">
             🌙 Dark Mode
         </button>
-        
+        <button class="theme-btn" onclick="onChangeTheme()">
+            🎨 Change Theme
+        </button>
     </header>
 
     <main class="main-content">
@@ -34,14 +36,26 @@
     </main>
 
     <footer class="main-footer">
-    <h3>Search History</h3>
+        <h3>Search History</h3>
 
-    <div class="history-container"></div>
+        <div class="history-container"></div>
 
-    <button onclick="onClearHistory()">
-        Clear History
-    </button>
-</footer>
+        <button onclick="onClearHistory()">
+            Clear History
+        </button>
+    </footer>
+
+    <dialog class="app-modal">
+        <h3 class="modal-title"></h3>
+
+        <div class="modal-content"></div>
+
+        <div class="modal-actions">
+            <button onclick="onModalConfirm()">OK</button>
+            <button onclick="onModalCancel()">Cancel</button>
+        </div>
+    </dialog>
+
 
     <script src="js/config.js"></script>
     <script src="js/services/storage.service.js"></script>
