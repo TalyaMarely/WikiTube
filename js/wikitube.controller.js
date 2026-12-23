@@ -81,3 +81,15 @@ function renderWikiResults(results) {
 
     elWikiContainer.innerHTML = strHTMLs.join('')
 }
+
+function onToggleTheme() {
+    document.body.classList.toggle('dark-mode')
+
+    const elBtn = document.querySelector('.theme-btn')
+
+    if (document.body.classList.contains('dark-mode')) {
+        elBtn.innerText = '☀️ Light Mode'
+    } else {
+        elBtn.innerText = '🌙 Dark Mode'
+    }
+}

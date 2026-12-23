@@ -132,3 +132,50 @@ body {
         width: 110px;
     }
 }
+
+
+/* Theme Button */
+
+.theme-btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: #e2d5f5;
+    color: #30243d;
+    cursor: pointer;
+}
+
+body.dark-mode {
+    background-color: #121212;
+    color: #f5f5f5;
+}
+
+.dark-mode .main-header {
+    background-color: #1e1e1e;
+}
+
+.dark-mode .video-card,
+.dark-mode .wiki-card {
+    background-color: #242424;
+    color: #f5f5f5;
+}
+
+.dark-mode .video-card:hover {
+    background-color: #443653;
+}
+
+.dark-mode .wiki-card a {
+    color: #c4a1f5;
+}
+
+.dark-mode .search-form input,
+.dark-mode .search-form button {
+    background-color: #242424;
+    color: white;
+    border: 1px solid #555;
+}
+
+.dark-mode .theme-btn {
+    background-color: #443653;
+    color: white;
+}
