@@ -1,0 +1,15 @@
+'use strict'
+
+function getVideos(searchTerm) {
+    const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&videoEmbeddable=true&type=video&maxResults=5&key=${gYoutubeApiKey}&q=${encodeURIComponent(searchTerm)}`
+
+    return fetch(url)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Failed to fetch videos')
+            }
+
+            return response.json()
+        })
+        .then(data => data.items)
+}
