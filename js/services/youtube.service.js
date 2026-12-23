@@ -1,6 +1,14 @@
 'use strict'
 
 function getVideos(searchTerm) {
+    const key = 'youtube-' + searchTerm.toLowerCase()
+    const cachedVideos = loadFromStorage(key)
+
+    if (cachedVideos) {
+        console.log('YouTube from cache')
+        return Promise.resolve(cachedVideos)
+    }
+
     const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&videoEmbeddable=true&type=video&maxResults=5&key=${gYoutubeApiKey}&q=${encodeURIComponent(searchTerm)}`
 
     return fetch(url)
@@ -11,5 +19,8 @@ function getVideos(searchTerm) {
 
             return response.json()
         })
-        .then(data => data.items)
+        .then(data => {
+            saveToStorage(key, data.items)
+            return data.items
+        })
 }
