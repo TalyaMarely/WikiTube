@@ -16,6 +16,14 @@ function onSearch(ev) {
 }
 
 function searchTopic(searchTerm) {
+    const elBtn = document.querySelector('.search-form button')
+
+    if (elBtn.disabled) return
+
+    elBtn.disabled = true
+    elBtn.innerText = 'Searching...'
+    elBtn.classList.add('loading')
+
     Promise.all([
         getVideos(searchTerm),
         getWikiResults(searchTerm)
@@ -25,6 +33,11 @@ function searchTopic(searchTerm) {
             renderWikiResults(results[1])
         })
         .catch(error => console.log(error))
+        .finally(() => {
+            elBtn.disabled = false
+            elBtn.innerText = 'Search'
+            elBtn.classList.remove('loading')
+        })
 }
 
 function renderVideos(videos) {
