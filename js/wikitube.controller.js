@@ -1,12 +1,29 @@
 'use strict'
 
 function onInit() {
-    getVideos('Little Mermaid')
-        .then(renderVideos)
-        .catch(error => console.log(error))
+    searchTopic('Little Mermaid')
+}
 
-    getWikiResults('Little Mermaid')
-        .then(renderWikiResults)
+function onSearch(ev) {
+    ev.preventDefault()
+
+    const elInput = document.querySelector('.search-form input')
+    const searchTerm = elInput.value.trim()
+
+    if (!searchTerm) return
+
+    searchTopic(searchTerm)
+}
+
+function searchTopic(searchTerm) {
+    Promise.all([
+        getVideos(searchTerm),
+        getWikiResults(searchTerm)
+    ])
+        .then(results => {
+            renderVideos(results[0])
+            renderWikiResults(results[1])
+        })
         .catch(error => console.log(error))
 }
 
